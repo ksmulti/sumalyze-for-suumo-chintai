@@ -191,6 +191,15 @@
     return 0;
   }
 
+  function getAddress() {
+    const ths = Array.from(document.querySelectorAll('.data_table th'));
+    const th = ths.find(el => el.textContent.trim() === '所在地');
+    if (!th) return null;
+    const td = th.nextElementSibling;
+    if (!td) return null;
+    return td.textContent.trim();
+  }
+
   // 4. 計算結果を画面に反映するメイン処理
   function injectBuildingAge() {
     const buildDateInfo = getBuildDateInfo();
@@ -279,6 +288,27 @@
 
           costRow.appendChild(costSpan);
           ageRow.parentNode.insertBefore(costRow, ageRow.nextSibling);
+        }
+
+        // 地図検索行の作成・挿入
+        let mapRow = parentRow.parentNode.querySelector('.easy-suumo-injected-row-map');
+        if (!mapRow) {
+          const address = getAddress();
+          if (address) {
+            mapRow = document.createElement('div');
+            mapRow.className = 'property_view_note-list easy-suumo-injected-row-map';
+            mapRow.style.marginTop = '4px';
+
+            const mapSpan = document.createElement('span');
+            mapSpan.style.fontWeight = 'bold';
+
+            const mapsUrl = `https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(address)}`;
+
+            mapSpan.innerHTML = `地図検索:&nbsp;<a href="${mapsUrl}" target="_blank" style="color: #0066cc; text-decoration: underline; font-size: 0.9em; font-weight: bold;">Google Mapでルート検索 (出発地: ${address})</a>`;
+
+            mapRow.appendChild(mapSpan);
+            costRow.parentNode.insertBefore(mapRow, costRow.nextSibling);
+          }
         }
       }
     }
