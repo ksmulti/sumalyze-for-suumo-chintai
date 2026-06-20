@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
   "name": "Easy Suumo Extension",
-  "version": "1.0.0",
-  "description": "A simple Hello World Chrome Extension with beautiful styling.",
+  "version": "1.1.0",
+  "description": "SUUMOの物件詳細ページで、詳細な築年数や、前家賃・保証料・仲介手数料等を含めた初期費用の概算を自動計算して表示する拡張機能です。",
   "action": {
     "default_popup": "popup.html"
   },
