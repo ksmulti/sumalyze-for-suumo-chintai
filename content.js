@@ -192,7 +192,7 @@
   }
 
   function getAddress() {
-    const ths = Array.from(document.querySelectorAll('.data_table th'));
+    const ths = Array.from(document.querySelectorAll('th'));
     const th = ths.find(el => el.textContent.trim() === '所在地');
     if (!th) return null;
     const td = th.nextElementSibling;
