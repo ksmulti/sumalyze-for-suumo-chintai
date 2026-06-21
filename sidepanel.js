@@ -111,14 +111,14 @@
 
   // 内訳行の色設定
   const breakdownColors = {
-    deposit:     '#818cf8', // indigo
-    keyMoney:    '#a78bfa', // violet
-    guarantee:   '#c084fc', // purple
-    otherCost:   '#f472b6', // pink
-    rent:        '#38bdf8', // sky
-    adminFee:    '#22d3ee', // cyan
-    guarantorFee:'#fbbf24', // amber
-    agencyFee:   '#fb923c', // orange
+    deposit: '#818cf8', // indigo
+    keyMoney: '#a78bfa', // violet
+    guarantee: '#c084fc', // purple
+    otherCost: '#f472b6', // pink
+    rent: '#38bdf8', // sky
+    adminFee: '#22d3ee', // cyan
+    guarantorFee: '#fbbf24', // amber
+    agencyFee: '#fb923c', // orange
   };
 
   function renderData(data) {
@@ -147,14 +147,14 @@
 
     // 内訳
     const breakdownItems = [
-      { key: 'deposit',      label: '敷金',               value: data.deposit },
-      { key: 'keyMoney',     label: '礼金',               value: data.keyMoney },
-      { key: 'guarantee',    label: '保証金',             value: data.guarantee },
-      { key: 'otherCost',    label: 'ほか初期費用',       value: data.otherCost },
-      { key: 'rent',         label: '前賃料',             value: data.rent },
-      { key: 'adminFee',     label: '前管理費・共益費',   value: data.adminFee },
+      { key: 'deposit', label: '敷金', value: data.deposit },
+      { key: 'keyMoney', label: '礼金', value: data.keyMoney },
+      { key: 'guarantee', label: '保証金', value: data.guarantee },
+      { key: 'otherCost', label: 'ほか初期費用', value: data.otherCost },
+      { key: 'rent', label: '前賃料', value: data.rent },
+      { key: 'adminFee', label: '前管理費・共益費', value: data.adminFee },
       { key: 'guarantorFee', label: '保証会社 初回保証料', value: data.guarantorFee },
-      { key: 'agencyFee',    label: '仲介手数料 (1.1ヶ月)', value: data.agencyFee },
+      { key: 'agencyFee', label: '仲介手数料 (1.1ヶ月)', value: data.agencyFee },
     ];
 
     els.costBreakdown.innerHTML = '';
@@ -203,7 +203,7 @@
   // 説明ページリンク
   els.openDocsBtn.addEventListener('click', (e) => {
     e.preventDefault();
-    chrome.tabs.create({ url: 'https://ksmulti.github.io/sumalyze-for-suumo-chintai/' });
+    chrome.tabs.create({ url: 'https://sumalyze-for-suumo-chintai.ksmulti.workers.dev/' });
   });
 
   // Background からのメッセージ（タブ更新/切り替え通知）を受信
