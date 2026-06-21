@@ -203,7 +203,7 @@
   // 説明ページリンク
   els.openDocsBtn.addEventListener('click', (e) => {
     e.preventDefault();
-    chrome.tabs.create({ url: 'https://ksmulti.github.io/easy-chrome-suumo-extension/' });
+    chrome.tabs.create({ url: 'https://ksmulti.github.io/sumalyze-for-suumo-chintai/' });
   });
 
   // Background からのメッセージ（タブ更新/切り替え通知）を受信
