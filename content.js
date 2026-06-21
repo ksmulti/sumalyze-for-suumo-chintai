@@ -1,11 +1,8 @@
-// SUUMO 築年数計算・表示拡張機能 コンテンツスクリプト
+// SUUMO データ抽出専用 コンテンツスクリプト
+// DOM注入は行わず、サイドパネルからのリクエストに応答してデータを返す
 
 (function () {
   'use strict';
-
-  // 二重実行を防ぐためのチェック
-  if (window.hasEasySuumoRun) return;
-  window.hasEasySuumoRun = true;
 
   // 1. 築年月要素を取得する関数
   function getBuildDateInfo() {
@@ -200,125 +197,67 @@
     return td.textContent.trim();
   }
 
-  // 4. 計算結果を画面に反映するメイン処理
-  function injectBuildingAge() {
+  // 物件名を取得
+  function getPropertyName() {
+    const el = document.querySelector('.section_h1-header-title');
+    if (el) return el.textContent.trim();
+    const h1 = document.querySelector('h1');
+    if (h1) return h1.textContent.trim();
+    return null;
+  }
+
+  // ページからすべてのデータを抽出
+  function extractAllData() {
     const buildDateInfo = getBuildDateInfo();
-    if (!buildDateInfo) {
-      console.log('Easy Suumo: 築年月要素が見つかりませんでした。');
-      return;
+    let buildDateText = null;
+    let ageStr = null;
+
+    if (buildDateInfo) {
+      buildDateText = buildDateInfo.text;
+      const parsedDate = parseBuildDate(buildDateInfo.text);
+      ageStr = calculateAge(parsedDate);
     }
 
-    const parsedDate = parseBuildDate(buildDateInfo.text);
-    const ageStr = calculateAge(parsedDate);
-    if (!ageStr) {
-      console.log('Easy Suumo: 築年月の解析または計算に失敗しました。', buildDateInfo.text);
-      return;
-    }
+    const rent = getRent();
+    const adminFee = getAdminFee();
+    const { deposit, keyMoney, guarantee } = getDepositKeyMoney(rent);
+    const otherCost = getOtherInitialCost();
+    const guarantorFee = getGuarantorCompanyFee(rent, adminFee);
+    const agencyFee = rent * 1.1; // 仲介手数料 (1.1ヶ月分)
+    const totalCost = deposit + keyMoney + guarantee + otherCost + rent + adminFee + guarantorFee + agencyFee;
+    const address = getAddress();
+    const propertyName = getPropertyName();
 
-    // 4a. 築年月の「td」要素の下部に表示を挿入
-    if (!buildDateInfo.element.querySelector('.easy-suumo-age')) {
-      const ageDiv = document.createElement('div');
-      ageDiv.className = 'easy-suumo-age';
-      ageDiv.style.color = '#e63040';
-      ageDiv.style.fontWeight = 'bold';
-      ageDiv.style.fontSize = '0.9em';
-      ageDiv.style.marginTop = '4px';
-      ageDiv.textContent = ageStr;
-      buildDateInfo.element.appendChild(ageDiv);
-    }
+    return {
+      propertyName,
+      buildDateText,
+      ageStr,
+      rent,
+      adminFee,
+      deposit,
+      keyMoney,
+      guarantee,
+      otherCost,
+      guarantorFee,
+      agencyFee,
+      totalCost,
+      address,
+      url: location.href
+    };
+  }
 
-    // 4b. 「敷引・償却」の下部に表示を挿入
-    const spans = Array.from(document.querySelectorAll('span'));
-    const shikihikiSpan = spans.find(span => span.textContent.includes('敷引・償却'));
-    if (shikihikiSpan) {
-      const parentRow = shikihikiSpan.closest('.property_view_note-list');
-      if (parentRow) {
-        // 築年数行の作成・挿入
-        let ageRow = parentRow.parentNode.querySelector('.easy-suumo-injected-row-age');
-        if (!ageRow) {
-          ageRow = document.createElement('div');
-          ageRow.className = 'property_view_note-list easy-suumo-injected-row-age';
-          ageRow.style.marginTop = '4px';
-
-          const ageSpan = document.createElement('span');
-          ageSpan.style.color = '#e63040';
-          ageSpan.style.fontWeight = 'bold';
-          ageSpan.innerHTML = `築年数:&nbsp;${ageStr}`;
-
-          ageRow.appendChild(ageSpan);
-          parentRow.parentNode.insertBefore(ageRow, parentRow.nextSibling);
-        }
-
-        // 初期費用行の作成・挿入
-        let costRow = parentRow.parentNode.querySelector('.easy-suumo-injected-row-cost');
-        if (!costRow) {
-          costRow = document.createElement('div');
-          costRow.className = 'property_view_note-list easy-suumo-injected-row-cost';
-          costRow.style.marginTop = '4px';
-
-          const costSpan = document.createElement('span');
-          costSpan.style.fontWeight = 'bold';
-
-          // 各種費用の算出
-          const rent = getRent();
-          const adminFee = getAdminFee();
-          const { deposit, keyMoney, guarantee } = getDepositKeyMoney(rent);
-          const otherCost = getOtherInitialCost();
-          const guarantorFee = getGuarantorCompanyFee(rent, adminFee);
-          const agencyFee = rent * 1.1; // 仲介手数料 (1.1ヶ月分)
-
-          // 総初期費用 (プランC)
-          const totalCost = deposit + keyMoney + guarantee + otherCost + rent + adminFee + guarantorFee + agencyFee;
-
-          // 内訳の文言作成 (万円単位に丸めて見やすくする)
-          const details = [];
-          if (deposit > 0) details.push(`敷:${(deposit/10000).toFixed(1).replace(/\.0$/, '')}万`);
-          if (keyMoney > 0) details.push(`礼:${(keyMoney/10000).toFixed(1).replace(/\.0$/, '')}万`);
-          if (guarantee > 0) details.push(`保証金:${(guarantee/10000).toFixed(1).replace(/\.0$/, '')}万`);
-          if (otherCost > 0) details.push(`ほか初期:${(otherCost/10000).toFixed(1).replace(/\.0$/, '')}万`);
-          details.push(`前賃料:${(rent/10000).toFixed(1).replace(/\.0$/, '')}万`);
-          if (adminFee > 0) details.push(`前管理:${(adminFee/10000).toFixed(2).replace(/\.00$/, '')}万`);
-          if (guarantorFee > 0) details.push(`保証料:${(guarantorFee/10000).toFixed(1).replace(/\.0$/, '')}万`);
-          details.push(`仲介:${(agencyFee/10000).toFixed(2).replace(/\.00$/, '')}万`);
-
-          const detailsStr = ` (内訳: ${details.join(', ')})`;
-
-          // プレミアムなUI表示
-          costSpan.innerHTML = `初期費用(目安):&nbsp;<span style="font-size: 1.1em; color: #e63040;">${Math.round(totalCost).toLocaleString()}円</span><span style="font-size: 0.85em; color: #666; font-weight: normal;">${detailsStr}</span>`;
-
-          costRow.appendChild(costSpan);
-          ageRow.parentNode.insertBefore(costRow, ageRow.nextSibling);
-        }
-
-        // 地図検索行の作成・挿入
-        let mapRow = parentRow.parentNode.querySelector('.easy-suumo-injected-row-map');
-        if (!mapRow) {
-          const address = getAddress();
-          if (address) {
-            mapRow = document.createElement('div');
-            mapRow.className = 'property_view_note-list easy-suumo-injected-row-map';
-            mapRow.style.marginTop = '4px';
-
-            const mapSpan = document.createElement('span');
-            mapSpan.style.fontWeight = 'bold';
-
-            const mapsUrl = `https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(address)}`;
-
-            mapSpan.innerHTML = `地図検索:&nbsp;<a href="${mapsUrl}" target="_blank" style="color: #0066cc; text-decoration: underline; font-size: 0.9em; font-weight: bold;">Google Mapでルート検索 (出発地: ${address})</a>`;
-
-            mapRow.appendChild(mapSpan);
-            costRow.parentNode.insertBefore(mapRow, costRow.nextSibling);
-          }
-        }
+  // メッセージリスナー：サイドパネルからのリクエストに応答
+  chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
+    if (message.type === 'getData') {
+      try {
+        const data = extractAllData();
+        sendResponse({ success: true, data });
+      } catch (e) {
+        console.error('Easy Suumo: データ抽出エラー', e);
+        sendResponse({ success: false, error: e.message });
       }
     }
-  }
-
-  // 実行
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', injectBuildingAge);
-  } else {
-    injectBuildingAge();
-  }
+    return true; // 非同期レスポンスを有効にする
+  });
 
 })();

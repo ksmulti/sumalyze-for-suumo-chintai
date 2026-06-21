@@ -1,10 +1,23 @@
 {
   "manifest_version": 3,
   "name": "Easy Suumo Extension",
-  "version": "1.3.0",
-  "description": "SUUMOの物件詳細ページで、詳細な築年数や、前家賃・保証料・仲介手数料等を含めた初期費用の概算を自動計算して表示する拡張機能です。",
+  "version": "2.0.0",
+  "description": "SUUMOの物件詳細ページで、詳細な築年数や、前家賃・保証料・仲介手数料等を含めた初期費用の概算を自動計算してサイドパネルに表示する拡張機能です。",
+  "permissions": [
+    "sidePanel",
+    "activeTab"
+  ],
+  "host_permissions": [
+    "https://suumo.jp/*"
+  ],
+  "side_panel": {
+    "default_path": "sidepanel.html"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
   "action": {
-    "default_popup": "popup.html"
+    "default_title": "Easy Suumo - サイドパネルを開く"
   },
   "content_scripts": [
     {
