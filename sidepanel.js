@@ -1,4 +1,4 @@
-// Easy Suumo Extension - Side Panel JavaScript
+// Sumalyze for SUUMO賃貸 - Side Panel JavaScript
 // SUUMOページのデータを取得してサイドパネルに表示する
 
 (function () {
@@ -77,7 +77,7 @@
       chrome.tabs.sendMessage(tab.id, { type: 'getData' }, (response) => {
         if (chrome.runtime.lastError) {
           // content script が注入されていない（SUUMOページ以外 or ページ未リロード）
-          console.warn('Easy Suumo: メッセージ送信エラー', chrome.runtime.lastError.message);
+          console.warn('Sumalyze for SUUMO賃貸: メッセージ送信エラー', chrome.runtime.lastError.message);
           showState('fallback');
           return;
         }
@@ -90,7 +90,7 @@
         }
       });
     } catch (e) {
-      console.error('Easy Suumo: タブ取得エラー', e);
+      console.error('Sumalyze for SUUMO賃貸: タブ取得エラー', e);
       showState('error');
       els.errorDetail.textContent = e.message;
     }

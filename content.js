@@ -253,7 +253,7 @@
         const data = extractAllData();
         sendResponse({ success: true, data });
       } catch (e) {
-        console.error('Easy Suumo: データ抽出エラー', e);
+        console.error('Sumalyze for SUUMO賃貸: データ抽出エラー', e);
         sendResponse({ success: false, error: e.message });
       }
     }

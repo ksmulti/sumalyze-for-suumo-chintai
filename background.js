@@ -1,4 +1,4 @@
-// Easy Suumo Extension - Background Service Worker
+// Sumalyze for SUUMO賃貸 - Background Service Worker
 // Side Panel の制御とメッセージ中継を担当
 
 // アイコンクリック時にサイドパネルを開く設定
