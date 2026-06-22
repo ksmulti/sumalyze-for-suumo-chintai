@@ -31,4 +31,4 @@ SUUMOの賃貸物件詳細ページで、詳細な築年数の計算や、前家
 
 ## ライセンス
 
-[MIT LICENSE](LICENSE)
+非公開 (All Rights Reserved)
