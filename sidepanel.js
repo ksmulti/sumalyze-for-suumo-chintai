@@ -178,7 +178,7 @@
     // Google Map
     if (data.address) {
       els.mapAddress.textContent = `📍 ${data.address}`;
-      const mapsUrl = `https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(data.address)}`;
+      const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(data.address)}`;
       els.btnMap.href = mapsUrl;
       document.getElementById('map-card').classList.remove('hidden');
     } else {
