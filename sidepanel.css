@@ -315,6 +315,37 @@ body {
 }
 
 /* ============================
+   Age Meta Grid
+   ============================ */
+
+.age-meta-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px 12px;
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.age-meta-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.age-meta-label {
+  font-size: 11px;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.age-meta-value {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+/* ============================
    Cost Display
    ============================ */
 

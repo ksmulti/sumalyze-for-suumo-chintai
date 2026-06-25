@@ -188,6 +188,25 @@
     return 0;
   }
 
+  // 汎用的なテーブル/リストセル値取得関数
+  function getTableCellValue(label) {
+    // th/td の組み合わせを探す
+    const ths = Array.from(document.querySelectorAll('th'));
+    const th = ths.find(el => el.textContent.trim() === label);
+    if (th && th.nextElementSibling) {
+      return th.nextElementSibling.textContent.trim().replace(/\s+/g, ' ');
+    }
+
+    // dt/dd の組み合わせを探す
+    const dts = Array.from(document.querySelectorAll('dt'));
+    const dt = dts.find(el => el.textContent.trim() === label);
+    if (dt && dt.nextElementSibling) {
+      return dt.nextElementSibling.textContent.trim().replace(/\s+/g, ' ');
+    }
+
+    return null;
+  }
+
   function getAddress() {
     const ths = Array.from(document.querySelectorAll('th'));
     const th = ths.find(el => el.textContent.trim() === '所在地');
@@ -228,6 +247,12 @@
     const address = getAddress();
     const propertyName = getPropertyName();
 
+    // 追加項目
+    const layout = getTableCellValue('間取り');
+    const area = getTableCellValue('専有面積');
+    const floor = getTableCellValue('階建') || getTableCellValue('階');
+    const direction = getTableCellValue('向き');
+
     return {
       propertyName,
       buildDateText,
@@ -242,6 +267,10 @@
       agencyFee,
       totalCost,
       address,
+      layout,
+      area,
+      floor,
+      direction,
       url: location.href
     };
   }

@@ -14,6 +14,10 @@
     propertyName: document.getElementById('property-name'),
     ageValue: document.getElementById('age-value'),
     ageOriginal: document.getElementById('age-original'),
+    layoutValue: document.getElementById('layout-value'),
+    areaValue: document.getElementById('area-value'),
+    floorValue: document.getElementById('floor-value'),
+    directionValue: document.getElementById('direction-value'),
     costTotalValue: document.getElementById('cost-total-value'),
     costBreakdown: document.getElementById('cost-breakdown'),
     mapAddress: document.getElementById('map-address'),
@@ -141,6 +145,12 @@
     } else {
       els.ageOriginal.textContent = '';
     }
+
+    // 物件基本情報
+    els.layoutValue.textContent = data.layout || '-';
+    els.areaValue.textContent = data.area || '-';
+    els.floorValue.textContent = data.floor || '-';
+    els.directionValue.textContent = data.direction || '-';
 
     // 初期費用
     els.costTotalValue.textContent = formatYen(data.totalCost);
