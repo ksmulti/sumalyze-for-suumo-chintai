@@ -1,5 +1,8 @@
 # Sumalyze for SUUMO賃貸
 
+- **Chrome Web Store (拡張機能)**: [Sumalyze for SUUMO賃貸](https://chromewebstore.google.com/detail/sumalyze-for-suumo%E8%B3%83%E8%B2%B8/hkgokpdphjkkfonibbiokbkfifiamjid?utm_source=ext_app_menu)
+- **詳細説明ページ**: [https://sumalyze-for-suumo-chintai.ksmulti.workers.dev/](https://sumalyze-for-suumo-chintai.ksmulti.workers.dev/)
+
 SUUMOの賃貸物件詳細ページで、詳細な築年数の計算や、前家賃・仲介手数料・保証料などを含めた初期費用の概算を自動計算し、**サイドパネル**に表示するChrome拡張機能です。物件住所を中心にピンを立てた状態のGoogle Mapへのリンクも提供します。
 
 ## 主な機能
